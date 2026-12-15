@@ -1,14 +1,21 @@
-const int POT = A0;
-const int LED = 9;
+const int LDR = A0;
+const int LED = 8;
 
 void setup() {
   pinMode(LED, OUTPUT);
+  Serial.begin(9600);
 }
 
 void loop() {
-  int value = analogRead(POT);
-  int brightness = map(value, 0, 1023, 0, 255);
+  int lightLevel = analogRead(LDR);
 
-  analogWrite(LED, brightness);
-  delay(20);
+  Serial.println(lightLevel);
+
+  if (lightLevel > 700) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(200);
 }
